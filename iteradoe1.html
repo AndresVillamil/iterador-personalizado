@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iterador personalizado</title>
+</head>
+<body>
+
+<script>
+    // Ejemplo de un iterador personalizado
+    // { value: 'algo', done: false }
+    // { value: undefined, done: true }
+
+    const createCounter = (start, end) => {
+        let current = start;
+
+        return {
+            next() {
+                if (current <= end) {
+                    return { value: current++, done: false };
+                } else {
+                    return { value: undefined, done: true };
+                }
+            }
+        };
+    };
+
+    const counter = createCounter(1, 5);
+
+    console.log(counter.next());
+    console.log(counter.next());
+    console.log(counter.next());
+    console.log(counter.next());
+    console.log(counter.next());
+    console.log(counter.next());
+</script>
+
+</body>
+</html>
